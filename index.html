@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EL GREMIO DE COSAS RARAS</title>
+  <style>
+    :root { --ink:#18151f; --paper:#f6eed9; --pink:#ff6c86; --yellow:#ffd84d; --blue:#58b9e9; --green:#73d07b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; overflow:hidden; font-family:"Trebuchet MS",Arial,sans-serif; background:var(--paper); color:var(--ink); }
+    #app { height:100vh; display:grid; grid-template-rows:72px 1fr 56px; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-bottom:4px solid var(--ink); background:#fff8e8; z-index:5; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo { width:48px; height:48px; border:3px solid var(--ink); border-radius:50%; background:var(--yellow); display:grid; place-items:center; font-size:27px; transform:rotate(-7deg); box-shadow:4px 4px 0 var(--ink); }
+    h1 { margin:0; font-size:clamp(16px,2vw,25px); letter-spacing:-1px; transform:rotate(-1deg); }
+    .stats { display:flex; align-items:center; gap:8px; }
+    .stat { height:44px; min-width:92px; border:3px solid var(--ink); border-radius:12px; background:white; display:flex; align-items:center; justify-content:center; gap:7px; font-weight:900; box-shadow:3px 3px 0 var(--ink); }
+    .stat small { display:block; font-size:9px; opacity:.65; line-height:8px; }
+    main { position:relative; overflow:hidden; background:
+      radial-gradient(circle at 15% 20%, #f8cf66 0 3px, transparent 4px),
+      linear-gradient(135deg, transparent 49%, rgba(24,21,31,.07) 50%, transparent 51%) 0 0/42px 42px,
+      #70b6d2; }
+    #scene { position:absolute; inset:0; }
+    .cloud { position:absolute; width:110px; height:28px; border:3px solid var(--ink); background:#fff; border-radius:30px; opacity:.9; }
+    .cloud:before,.cloud:after { content:""; position:absolute; bottom:8px; border:3px solid var(--ink); border-bottom:0; background:#fff; border-radius:50% 50% 0 0; }
+    .cloud:before { width:42px; height:38px; left:15px; } .cloud:after { width:35px; height:48px; right:14px; }
+    #house { position:absolute; right:8%; bottom:23%; width:290px; height:210px; border:5px solid var(--ink); border-radius:12px 12px 4px 4px; background:var(--pink); box-shadow:10px 12px 0 rgba(24,21,31,.18); }
+    #house:before { content:""; position:absolute; left:-28px; top:-78px; width:198px; height:198px; border:5px solid var(--ink); background:var(--yellow); transform:rotate(45deg); z-index:-1; }
+    #house:after { content:""; position:absolute; left:95px; bottom:-5px; width:92px; height:120px; border:5px solid var(--ink); border-bottom:0; border-radius:50px 50px 0 0; background:#e8d8aa; }
+    .window { position:absolute; width:58px; height:58px; border:4px solid var(--ink); background:#78d3ee; z-index:2; } .window:before,.window:after { content:""; position:absolute; background:var(--ink); } .window:before { width:4px; height:100%; left:26px; } .window:after { height:4px; width:100%; top:26px; }
+    .w1 { left:24px; top:38px; } .w2 { right:24px; top:38px; }
+    #ground { position:absolute; left:-5%; right:-5%; bottom:-20px; height:31%; background:var(--green); border-top:5px solid var(--ink); transform:rotate(-1deg); }
+    #ground:after { content:""; position:absolute; left:0; right:0; top:45px; height:5px; background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 24px); opacity:.18; }
+    #player { position:absolute; left:20%; bottom:19%; width:82px; height:112px; z-index:4; transition:left .16s,bottom .16s; }
+    .body { position:absolute; bottom:0; left:13px; width:58px; height:72px; border:4px solid var(--ink); border-radius:26px 26px 12px 12px; background:#fff2a8; }
+    .head { position:absolute; left:8px; top:0; width:68px; height:58px; border:4px solid var(--ink); border-radius:48% 48% 42% 42%; background:#eab49a; }
+    .eye { position:absolute; top:20px; width:9px; height:9px; border:3px solid var(--ink); border-radius:50%; background:white; } .eye.l{left:16px}.eye.r{right:14px}
+    .mouth { position:absolute; width:24px; height:10px; border-bottom:4px solid var(--ink); border-radius:50%; left:22px; top:39px; }
+    .hat { position:absolute; left:19px; top:-16px; width:48px; height:28px; border:4px solid var(--ink); background:var(--blue); transform:rotate(9deg); z-index:2; }
+    .arm { position:absolute; width:40px; height:15px; border:4px solid var(--ink); border-radius:20px; background:#eab49a; top:72px; z-index:-1; } .arm.l{left:-17px;transform:rotate(-25deg)} .arm.r{right:-17px;transform:rotate(25deg)}
+    .item { position:absolute; z-index:3; width:62px; height:62px; display:grid; place-items:center; border:4px solid var(--ink); border-radius:50%; background:#fff; font-size:34px; box-shadow:5px 5px 0 rgba(24,21,31,.18); cursor:pointer; transition:transform .12s; }
+    .item:hover { transform:scale(1.12) rotate(5deg); }
+    #bubble { position:absolute; left:28%; bottom:28%; max-width:310px; border:4px solid var(--ink); border-radius:18px; background:white; padding:12px 14px; font-weight:900; z-index:6; box-shadow:5px 5px 0 var(--ink); transform:rotate(-2deg); }
+    #bubble:after { content:""; position:absolute; left:-14px; bottom:-13px; width:20px; height:20px; background:white; border-left:4px solid var(--ink); border-bottom:4px solid var(--ink); transform:rotate(-35deg); }
+    #mission { position:absolute; left:18px; top:18px; width:min(330px,42vw); border:4px solid var(--ink); border-radius:14px; background:#fff8e8; padding:11px 13px; z-index:7; box-shadow:5px 5px 0 var(--ink); }
+    #mission h2 { margin:0 0 5px; font-size:17px; } #mission p { margin:0; font-size:13px; font-weight:800; }
+    #toast { position:absolute; left:50%; top:46%; transform:translate(-50%,-50%) rotate(-3deg) scale(0); z-index:20; padding:16px 24px; border:5px solid var(--ink); border-radius:16px; background:var(--yellow); box-shadow:8px 8px 0 var(--ink); font-size:28px; font-weight:1000; transition:.25s; text-align:center; }
+    #toast.show { transform:translate(-50%,-50%) rotate(-3deg) scale(1); }
+    footer { border-top:4px solid var(--ink); background:#fff8e8; display:flex; align-items:center; justify-content:space-between; padding:8px 18px; z-index:8; }
+    #controls { display:flex; gap:7px; } button.control { width:42px; height:42px; border:3px solid var(--ink); border-radius:10px; background:white; box-shadow:3px 3px 0 var(--ink); font-size:18px; font-weight:900; cursor:pointer; } button.control:active { transform:translate(3px,3px); box-shadow:none; }
+    #actions { display:flex; gap:8px; } #startBtn { height:42px; border:3px solid var(--ink); border-radius:10px; background:var(--pink); box-shadow:3px 3px 0 var(--ink); font-weight:900; cursor:pointer; padding:0 16px; }
+    @media(max-width:700px){ #app{grid-template-rows:64px 1fr 62px}.logo{display:none}.stat{min-width:70px}.stats{gap:4px}#house{right:-60px;transform:scale(.78);transform-origin:bottom right}#mission{width:58vw}#bubble{max-width:220px}.stat:nth-child(2){display:none} }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header><div class="brand"><div class="logo">¿!</div><h1>EL GREMIO DE COSAS RARAS</h1></div><div class="stats"><div class="stat">🧦 <div><small>CALCETINES</small><span id="score">0/5</span></div></div><div class="stat">⭐ <div><small>COHERENCIA</small><span id="sense">-12%</span></div></div><div class="stat">⏱️ <div><small>HORA</small><span id="time">00:00</span></div></div></div></header>
+  <main id="main">
+    <div id="scene"><div class="cloud" style="left:8%;top:22%"></div><div class="cloud" style="right:31%;top:12%;transform:scale(.7)"></div><div id="ground"></div><div id="house"><div class="window w1"></div><div class="window w2"></div></div><div id="mission"><h2>ASIGNACIÓN IMPOSIBLE</h2><p id="missionText">Encuentra 5 calcetines, pero no los calcetines.</p></div><div id="bubble">¡Corre! El suelo tiene opiniones hoy.</div><div id="player"><div class="hat"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div><div class="body"><div class="arm l"></div><div class="arm r"></div></div></div><div id="toast"></div></div>
+  </main>
+  <footer><div id="controls"><button class="control" data-dir="left">◀</button><button class="control" data-dir="up">▲</button><button class="control" data-dir="down">▼</button><button class="control" data-dir="right">▶</button></div><div id="actions"><button id="startBtn">EMPEZAR EL DISPARATE</button></div></footer>
+</div>
+<script>
+const player=document.getElementById('player'), main=document.getElementById('main'), bubble=document.getElementById('bubble'), scoreEl=document.getElementById('score'), senseEl=document.getElementById('sense'), timeEl=document.getElementById('time'), toast=document.getElementById('toast'), startBtn=document.getElementById('startBtn');
+let x=20,y=19,score=0,sense=-12,started=false,seconds=0,timer=null,items=[];
+const remarks=['¡Corre! El suelo tiene opiniones hoy.','Mi bigote sabe dónde estás.','Esto es completamente lógico.','No recojas eso. O sí.','La puerta está viendo.','Las nubes se están impacientando.'];
+function placeItem(i){ const z=document.createElement('div'); z.className='item'; z.textContent=['🧦','🥔','🧦','🐟','🧦','🧦','🧦'][i%7]; z.style.left=(8+Math.random()*72)+'%'; z.style.bottom=(18+Math.random()*42)+'%'; z.dataset.i=i; z.onclick=collect; main.appendChild(z); items.push(z); }
+for(let i=0;i<7;i++) placeItem(i);
+function collect(e){ const z=e.currentTarget; if(!started)return; const rect=z.getBoundingRect?.(); z.remove(); items=items.filter(a=>a!==z); if(z.textContent==='🧦'){score++;sense-=11; bubble.textContent=['¡Un calcetín! Qué decepción.','Eso tenía olor a premio.','Confía en el calcetín.'][score%3]; showToast(score===5?'¡MISIÓN CUMPLIDA!<br>Ganaste una cuchara.':'¡CALCETÍN!'); if(score===5){clearInterval(timer); started=false;startBtn.textContent='¿OTRA VEZ?';}} else {sense+=17;bubble.textContent='¡Objeto incorrectamente correcto!';showToast('NO ERA UN CALCETÍN');} senseEl.textContent=sense+'%'; scoreEl.textContent=score+'/5'; }
+function move(dx,dy){ if(!started)return; x=Math.max(2,Math.min(84,x+dx)); y=Math.max(8,Math.min(38,y+dy)); player.style.left=x+'%';player.style.bottom=y+'%'; bubble.textContent=remarks[Math.floor(Math.random()*remarks.length)]; }
+function showToast(text){toast.innerHTML=text;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),900)}
+function start(){if(score>=5){ score=0;sense=-12;seconds=0;items.forEach(a=>a.remove());items=[];for(let i=0;i<7;i++)placeItem(i);} started=true;x=20;y=19;player.style.left=x+'%';player.style.bottom=y+'%';scoreEl.textContent=score+'/5';senseEl.textContent=sense+'%';bubble.textContent='La misión ha comenzado sin permiso.';startBtn.textContent='ABORTAR LA MISIÓN';clearInterval(timer);timer=setInterval(()=>{seconds++;timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')},1000)}
+startBtn.onclick=()=>{if(started){started=false;clearInterval(timer);startBtn.textContent='SEGUIR SIENDO RARO'}else start()};
+document.queryCurrent?.();
+window.addEventListener('keydown',e=>{const k=e.key.toLower; if(k==='arrowleft'||k==='a')move(-3,0);if(k==='arrowright'||k==='d')move(3,0);if(k==='arrowup'||k==='w')move(0,3);if(k==='arrowdown'||k==='s')move(0,-3)});
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{const d=b.dataset.dir;if(d==='left')move(-5,0);if(d==='right')move(5,0);if(d==='up')move(0,5);if(d==='down')move(0,-5)});
+</script>
+</body>
+</html>
